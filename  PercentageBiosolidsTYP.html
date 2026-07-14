@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Monthly Comparison Calculator</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    .container {
+        background: #ffffff;
+        color: #333;
+        padding: 30px;
+        border-radius: 12px;
+        width: 400px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        text-align: center;
+    }
+    h2 {
+        margin-bottom: 20px;
+        color: #2a5298;
+    }
+    input {
+        width: 90%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+    }
+    button {
+        background: #2a5298;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-top: 10px;
+        font-size: 16px;
+    }
+    button:hover {
+        background: #1e3c72;
+    }
+    .result {
+        margin-top: 20px;
+        font-size: 18px;
+    }
+    .formula {
+        margin-top: 15px;
+        font-size: 14px;
+        background: #f4f4f4;
+        padding: 10px;
+        border-radius: 6px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>📊 Monthly Comparison</h2>
+
+    <input type="number" id="current" placeholder="Current Value (e.g. 2.3)">
+    <input type="number" id="lastMonth" placeholder="Last Month (e.g. 5.5)">
+    <input type="number" id="lastYear" placeholder="Last Year (e.g. 5.6)">
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="formula">
+        Formula: (Current - Previous) / Previous × 100
+    </div>
+
+    <div class="result" id="output"></div>
+</div>
+
+<script>
+function calculate() {
+    let current = parseFloat(document.getElementById("current").value);
+    let lastMonth = parseFloat(document.getElementById("lastMonth").value);
+    let lastYear = parseFloat(document.getElementById("lastYear").value);
+
+    if (isNaN(current) || isNaN(lastMonth) || isNaN(lastYear)) {
+        document.getElementById("output").innerHTML = "⚠️ Please enter all values";
+        return;
+    }
+
+    let lm = ((current - lastMonth) / lastMonth) * 100;
+    let ly = ((current - lastYear) / lastYear) * 100;
+
+    let lmArrow = lm < 0 ? "🔻" : "🔺";
+    let lyArrow = ly < 0 ? "🔻" : "🔺";
+
+    document.getElementById("output").innerHTML = `
+        <p>${lmArrow} From Last Month: <b>${lm.toFixed(2)}%</b></p>
+        <p>${lyArrow} From Last Year: <b>${ly.toFixed(2)}%</b></p>
+    `;
+}
+</script>
+
+</body>
+</html>

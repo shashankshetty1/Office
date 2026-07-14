@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>KPI Comparison</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0f2f5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .card {
+        width: 300px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .header {
+        background: #0b4f8a;
+        color: white;
+        padding: 12px;
+        font-weight: bold;
+    }
+
+    .value {
+        font-size: 32px;
+        color: #1e40af;
+        margin-top: 20px;
+    }
+
+    .label {
+        margin: 5px 0;
+        color: #555;
+    }
+
+    .change {
+        margin: 10px 0;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .down {
+        color: red;
+    }
+
+    .up {
+        color: green;
+    }
+
+    input {
+        width: 80%;
+        padding: 8px;
+        margin: 5px 0;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+
+    button {
+        margin: 10px;
+        padding: 8px 15px;
+        border: none;
+        background: #0b4f8a;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="header">PM Compliance % YTD</div>
+
+    <div class="value" id="currentVal">42.6%</div>
+    <div class="label">Till Current</div>
+
+    <div class="change" id="changeVal">▼ 16.3% from LY</div>
+
+    <div class="label">Last Year: <span id="lastVal">58.9%</span></div>
+
+    <hr>
+
+    <input type="number" id="current" placeholder="Enter Current %" step="0.1">
+    <input type="number" id="lastYear" placeholder="Enter Last Year %" step="0.1">
+
+    <button onclick="calculate()">Calculate</button>
+</div>
+
+<script>
+function calculate() {
+    let current = parseFloat(document.getElementById("current").value);
+    let lastYear = parseFloat(document.getElementById("lastYear").value);
+
+    if (isNaN(current) || isNaN(lastYear)) {
+        alert("Enter both values");
+        return;
+    }
+
+    let diff = lastYear - current;
+
+    let arrow = diff > 0 ? "▼" : "▲";
+    let colorClass = diff > 0 ? "down" : "up";
+
+    document.getElementById("currentVal").innerText = current.toFixed(1) + "%";
+    document.getElementById("lastVal").innerText = lastYear.toFixed(1) + "%";
+
+    let changeText = `${arrow} ${Math.abs(diff).toFixed(1)}% from LY`;
+
+    let changeDiv = document.getElementById("changeVal");
+    changeDiv.innerText = changeText;
+    changeDiv.className = "change " + colorClass;
+}
+</script>
+
+</body>
+</html>
