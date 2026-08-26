@@ -1,5 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
+
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
@@ -25,12 +26,17 @@ export default defineConfig({
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
-    /* Base URL to use in actions like `await page.goto('')`. */
-    // baseURL: 'http://localhost:3000',
+  /* Run the browser in visible mode */
+  headless: false,
 
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
+  /* Browser launch settings */
+  launchOptions: {
+    slowMo: 2000,
   },
+
+  /* Collect trace only if a test fails and is retried */
+  trace: 'on-first-retry',
+},
 
   /* Configure projects for major browsers */
   projects: [
@@ -77,3 +83,9 @@ export default defineConfig({
   //   reuseExistingServer: !process.env.CI,
   // },
 });
+
+
+
+
+
+
