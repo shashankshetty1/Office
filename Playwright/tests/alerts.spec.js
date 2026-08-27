@@ -79,8 +79,8 @@ test.only('Handle prompt  Dialog', async ({ page }) => {
         expect(dialog.type()).toContain('prompt');
         expect(dialog.message()).toContain('Please enter your name:');
 
-        await dialog.accept('Shetty'); // Close using OK button
-        // await dialog.dismiss(); // Close using Cancel button
+        await dialog.accept('Shetty'); // enters the alue and then close this button 
+       
     });
 
     // Click Prompt Box button
